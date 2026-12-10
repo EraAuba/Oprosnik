@@ -364,8 +364,8 @@ async function startServer() {
     try {
         await connectDB();
 
-        server.listen(3001, () => {
-            console.log("Server started on port 3001");
+        server.listen(process.env.PORT || 3001, "0.0.0.0", () => {
+            console.log("Server started on port " + (process.env.PORT || 3001));
         });
     }
     catch (error) {
