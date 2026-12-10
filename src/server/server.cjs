@@ -114,7 +114,9 @@ const server = http.createServer(async (req, res) => {
             const form = await Form.findByIdAndUpdate(
                 id,
                 { status: "published" },
-                { new: true }
+                {
+                    returnDocument: "after"
+                }
             );
 
             if (!form) {
@@ -170,7 +172,7 @@ const server = http.createServer(async (req, res) => {
                         questions: data.questions
                     },
                     {
-                        new: true,
+                        returnDocument: "after",
                         runValidators: true
                     }
                 );
