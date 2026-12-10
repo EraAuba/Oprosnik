@@ -1,0 +1,91 @@
+.second {
+  margin-top: 35px;
+}
+
+.second h4 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.recent-form {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  width: 100%;
+  max-width: 650px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+
+  cursor: pointer;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.recent-form:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.recent-form-icon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f0f4ff;
+  border-radius: 10px;
+
+  color: #4169e1;
+  font-size: 26px;
+}
+
+.recent-form-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.recent-form-info h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #222222;
+  overflow-wrap: anywhere;
+}
+
+.recent-form-info p {
+  margin: 0;
+  font-size: 13px;
+  color: #888888;
+}
+
+.recent-form-status {
+  padding: 6px 11px;
+  border-radius: 20px;
+
+  background: #fff4dc;
+  color: #a36a00;
+
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .recent-form {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .recent-form-status {
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+}

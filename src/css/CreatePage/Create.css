@@ -1,0 +1,111 @@
+* {
+    box-sizing: border-box;
+}
+
+/* Боковая панель */
+.sidebar {
+    width: 235px;
+    min-width: 235px;
+    padding: 25px 20px;
+    border-right: 1px solid #e8e8e8;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.logo {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
+/* Основная область */
+.editor-header {
+    height: 65px;
+    padding: 0 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.editor-header h2 {
+    font-size: 19px;
+}
+
+.editor-header button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 7px;
+    background: #009b59;
+    color: white;
+    cursor: pointer;
+}
+
+/* Вкладки */
+.editor-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+    border-bottom: 1px solid #e8e8e8;
+    padding: 12px;
+}
+
+.tab {
+    width: 150px;
+    padding: 13px;
+    border: none;
+    background: #dedede;
+    cursor: pointer;
+}
+
+.active-tab {
+    background: #009b59;
+    color: white;
+}
+
+
+/* Рабочая область */
+.questions-area {
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 0 20px;
+}
+
+.question-card {
+    background: #eeeeee;
+    padding: 30px;
+    min-height: 160px;
+    margin-bottom: 30px;
+}
+
+.question-title {
+    display: block;
+    width: 280px;
+    padding: 15px;
+    border: none;
+    background: #f8e0f7;
+    font-size: 17px;
+    outline: none;
+}
+
+.answer-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    color: #777;
+    font-size: 14px;
+}
+
+.add-question {
+    width: 60px;
+    height: 60px;
+    display: block;
+    margin: 20px auto;
+    border: 1px solid #eee;
+    border-radius: 50%;
+    background: #eeeeee;
+    font-size: 28px;
+    cursor: pointer;
+}
