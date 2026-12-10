@@ -19,12 +19,13 @@ type Form = {
 };
 
 function MainPage() {
+  const API_URL = import.meta.env.VITE_API_URL;
   const [forms, setForms] = useState<Form[]>([]);
 
   useEffect(() => {
     const loadForms = async () => {
       try {
-        const response = await fetch("http://localhost:3001/api/forms");
+        const response = await fetch(`${API_URL}/api/forms`);
 
         if (!response.ok) {
           throw new Error("Ошибка загрузки опросов");

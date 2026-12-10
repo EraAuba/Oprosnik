@@ -21,6 +21,8 @@ type FormData = {
 function AnswerPage(props: { id?: string }) {
   const { id } = props;
 
+  const API_URL = import.meta.env.VITE_API_URL;
+
   const [form, setForm] = useState<FormData | null>(null);
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [loading, setLoading] = useState(true);
@@ -28,41 +30,41 @@ function AnswerPage(props: { id?: string }) {
 
   const submitAnswers = async () => {
     if (Object.keys(answers).length !== form?.questions.length) {
-        alert("Ответьте на все вопросы");
-        return;
+      alert("Ответьте на все вопросы");
+      return;
     }
 
     try {
-        const response = await fetch("http://localhost:3001/api/answers", {
+      const response = await fetch(`${API_URL}/api/answers`, {
         method: "POST",
         headers: {
-            "Content-Type": "application/json"
+          "Content-Type": "application/json"
         },
         body: JSON.stringify({
-            formId: form?._id,
-            answers: Object.entries(answers).map(([questionId, optionId]) => ({
+          formId: form?._id,
+          answers: Object.entries(answers).map(([questionId, optionId]) => ({
             questionId: Number(questionId),
             optionId
-            }))
+          }))
         })
-        });
+      });
 
-        if (!response.ok) {
+      if (!response.ok) {
         throw new Error("Ошибка отправки ответов");
-        }
+      }
 
-        alert("Ответы успешно отправлены!");
+      alert("Ответы успешно отправлены!");
     } catch (error) {
-        console.error(error);
-        alert("Не удалось отправить ответы");
+      console.error(error);
+      alert("Не удалось отправить ответы");
     }
-    };
+  };
 
   useEffect(() => {
     const loadForm = async () => {
       try {
         const response = await fetch(
-          `http://localhost:3001/api/public/forms/${id}`
+          `${API_URL}/api/public/forms/${id}`
         );
 
         if (!response.ok) {
@@ -129,6 +131,7 @@ function AnswerPage(props: { id?: string }) {
           </article>
         ))}
       </section>
+
       <button onClick={submitAnswers}>
         Отправить ответы
       </button>
