@@ -4,7 +4,10 @@ const Form = require("../models/form.cjs")
 const Answer = require("../models/answer.cjs");
  
 const server = http.createServer(async (req, res) => {
-    res.setHeader("Access-Control-Allow-Origin", "http://localhost:5173");
+    res.setHeader(
+        "Access-Control-Allow-Origin",
+        process.env.FRONTEND_URL || "http://localhost:5173"
+        );
     res.setHeader("Content-Type", "application/json; charset=utf-8");
     res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS, PUT");
     res.setHeader("Access-Control-Allow-Headers", "Content-Type");
