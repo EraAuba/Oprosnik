@@ -25,10 +25,10 @@ const Router = (props: {
   const path = useRoute();
 
   useEffect(() => {
-    if (path === "/") {
-      window.history.replaceState({}, "", "/login");
-      window.dispatchEvent(new PopStateEvent("popstate"));
-    }
+      if (path === "/" && !localStorage.getItem("token")) {
+          window.history.replaceState({}, "", "/login");
+          window.dispatchEvent(new PopStateEvent("popstate"));
+      }
   }, [path]);
 
   let Page = routes[path];
