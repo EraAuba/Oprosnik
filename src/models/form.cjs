@@ -7,6 +7,11 @@ const formSchema = new mongoose.Schema({
         type: String,
         enum: ["draft", "published", "closed"]
         },
+    userId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+        required: true
+    },
     createdAt: Date,
     updatedAt: Date
 });

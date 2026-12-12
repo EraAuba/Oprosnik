@@ -18,28 +18,67 @@ type Form = {
   status: string;
 };
 
+type User = {
+  name: string;
+  email: string;
+  role: string;
+};
+
 function MainPage() {
   const API_URL = import.meta.env.VITE_API_URL;
+
   const [forms, setForms] = useState<Form[]>([]);
+  const [user, setUser] = useState<User | null>(null);
 
   useEffect(() => {
-    const loadForms = async () => {
+    const loadData = async () => {
       try {
-        const response = await fetch(`${API_URL}/api/forms`);
+        const token = localStorage.getItem("token");
 
-        if (!response.ok) {
-          throw new Error("Ошибка загрузки опросов");
+        if (!token) {
+          window.history.pushState({}, "", "/login");
+          window.dispatchEvent(new PopStateEvent("popstate"));
+          return;
         }
 
-        const data = await response.json();
-        setForms(data);
+        const [formsResponse, userResponse] = await Promise.all([
+          fetch(`${API_URL}/api/my/forms`, {
+            headers: {
+              Authorization: `Bearer ${token}`
+            }
+          }),
+
+          fetch(`${API_URL}/api/me`, {
+            headers: {
+              Authorization: `Bearer ${token}`
+            }
+          })
+        ]);
+
+        if (!formsResponse.ok || !userResponse.ok) {
+          throw new Error("Ошибка получения данных");
+        }
+
+        const formsData = await formsResponse.json();
+        const userData = await userResponse.json();
+
+        setForms(formsData);
+        setUser(userData.user);
       } catch (error) {
         console.error(error);
       }
     };
 
-    loadForms();
+    loadData();
   }, []);
+
+  const logout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
+    window.history.pushState({}, "", "/login");
+    window.dispatchEvent(new PopStateEvent("popstate"));
+  };
 
   return (
     <div className="App">
@@ -52,6 +91,7 @@ function MainPage() {
 
         <nav className="nav">
           <button>Главная страница</button>
+
           <button>
             <RouterLink to={"/create"}>Создать опрос</RouterLink>
           </button>
@@ -59,7 +99,20 @@ function MainPage() {
       </header>
 
       <main className="main">
-        <h1>Главная страница</h1>
+        <div>
+          <h1>Главная страница</h1>
+
+          {user && (
+            <div>
+              <p>Пользователь: {user.name}</p>
+              <p>Email: {user.email}</p>
+
+              <button onClick={logout}>
+                Выйти
+              </button>
+            </div>
+          )}
+        </div>
 
         <section className="section1">
           <h4>Создать форму</h4>

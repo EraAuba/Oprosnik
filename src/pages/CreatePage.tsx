@@ -19,6 +19,11 @@ function CreatePage(props: { id?: string }) {
     }
   ]);
 
+  const getAuthHeaders = () => ({
+    "Content-Type": "application/json",
+    "Authorization": `Bearer ${localStorage.getItem("token")}`
+  });
+
   const updateQuestion = (id: number, value: string) => {
     setQuestions(prev =>
       prev.map(question =>
@@ -84,9 +89,6 @@ function CreatePage(props: { id?: string }) {
   };
 
   const saveForm = async () => {
-    console.log("Кнопка Сохранить нажата");
-    console.log("ID опроса:", id);
-
     const formData = {
       title: formTitle,
       questions: questions,
@@ -99,9 +101,7 @@ function CreatePage(props: { id?: string }) {
         : `${API_URL}/api/forms`,
       {
         method: id ? "PUT" : "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
+        headers: getAuthHeaders(),
         body: JSON.stringify(formData)
       }
     );
@@ -123,9 +123,7 @@ function CreatePage(props: { id?: string }) {
       `${API_URL}/api/forms/${id}/publish`,
       {
         method: "PUT",
-        headers: {
-          "Content-Type": "application/json"
-        }
+        headers: getAuthHeaders()
       }
     );
 
@@ -160,7 +158,10 @@ function CreatePage(props: { id?: string }) {
     const loadForm = async () => {
       try {
         const response = await fetch(
-          `${API_URL}/api/forms/${id}`
+          `${API_URL}/api/forms/${id}`,
+          {
+            headers: getAuthHeaders()
+          }
         );
 
         if (!response.ok) {
@@ -198,7 +199,10 @@ function CreatePage(props: { id?: string }) {
 
     try {
       const response = await fetch(
-        `${API_URL}/api/forms/${id}/results`
+        `${API_URL}/api/forms/${id}/results`,
+        {
+          headers: getAuthHeaders()
+        }
       );
 
       if (!response.ok) {
