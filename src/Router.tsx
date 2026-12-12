@@ -24,6 +24,13 @@ const Router = (props: {
   const { routes } = props;
   const path = useRoute();
 
+  useEffect(() => {
+    if (path === "/") {
+      window.history.replaceState({}, "", "/login");
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    }
+  }, [path]);
+
   let Page = routes[path];
   let routeParams: Record<string, string> = {};
 
@@ -35,6 +42,7 @@ const Router = (props: {
       Page = routes["/form/:id"];
       routeParams.id = formMatch[1];
     }
+
     if (!Page && answerMatch) {
       Page = routes["/answer/:id"];
       routeParams.id = answerMatch[1];
@@ -47,6 +55,3 @@ const Router = (props: {
 };
 
 export default Router;
-
-
-
