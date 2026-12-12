@@ -607,7 +607,18 @@ const server = http.createServer(async (req, res) => {
         return;
     }
 
+    
     if (req.method === "GET" && req.url.startsWith("/api/forms/")) {
+        const session = getUserFromToken(req);
+
+        if (!session) {
+            res.statusCode = 401;
+            res.end(JSON.stringify({
+                message: "Необходимо войти в аккаунт"
+            }));
+            return;
+        }
+
         try {
             const id = req.url.split("/")[3];
 
