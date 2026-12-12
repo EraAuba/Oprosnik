@@ -1,5 +1,6 @@
-
 import { useState } from "react";
+
+const API_URL = import.meta.env.VITE_API_URL;
 
 function RegisterPage() {
     const [name, setName] = useState("");
@@ -7,25 +8,30 @@ function RegisterPage() {
     const [password, setPassword] = useState("");
 
     async function handleRegister() {
-        const response = await fetch("http://localhost:3001/api/register", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                name,
-                email,
-                password
-            })
-        });
+        try {
+            const response = await fetch(`${API_URL}/api/register`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name,
+                    email,
+                    password
+                })
+            });
 
-        const data = await response.json();
+            const data = await response.json();
 
-        if (response.ok) {
-            window.history.pushState({}, "", "/login");
-            window.dispatchEvent(new PopStateEvent("popstate"));
-        } else {
-            alert(data.message);
+            if (response.ok) {
+                window.history.pushState({}, "", "/login");
+                window.dispatchEvent(new PopStateEvent("popstate"));
+            } else {
+                alert(data.message);
+            }
+        } catch (error) {
+            console.error("Ошибка регистрации:", error);
+            alert("Не удалось подключиться к серверу");
         }
     }
 

@@ -1,32 +1,39 @@
 import { useState } from "react";
 import RouterLink from "../components/RouterLink.js";
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 function LoginPage() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
 
     async function handleLogin() {
-        const response = await fetch("http://localhost:3001/api/login", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                email,
-                password
-            })
-        });
+        try {
+            const response = await fetch(`${API_URL}/api/login`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    email,
+                    password
+                })
+            });
 
-        const data = await response.json();
+            const data = await response.json();
 
-        if (response.ok) {
-            localStorage.setItem("token", data.token);
-            localStorage.setItem("user", JSON.stringify(data.user));
-            
-            window.history.pushState({}, "", "/");
-            window.dispatchEvent(new PopStateEvent("popstate"));
-        } else {
-            alert(data.message);
+            if (response.ok) {
+                localStorage.setItem("token", data.token);
+                localStorage.setItem("user", JSON.stringify(data.user));
+
+                window.history.pushState({}, "", "/");
+                window.dispatchEvent(new PopStateEvent("popstate"));
+            } else {
+                alert(data.message);
+            }
+        } catch (error) {
+            console.error("Ошибка входа:", error);
+            alert("Не удалось подключиться к серверу");
         }
     }
 
@@ -51,6 +58,7 @@ function LoginPage() {
             <button onClick={handleLogin}>
                 Войти
             </button>
+
             <p>
                 Нет аккаунта? <RouterLink to="/register">Зарегистрироваться</RouterLink>
             </p>
@@ -59,3 +67,4 @@ function LoginPage() {
 }
 
 export default LoginPage;
+
