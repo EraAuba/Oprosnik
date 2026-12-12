@@ -8,6 +8,7 @@ function CreatePage(props: { id?: string }) {
   const API_URL = import.meta.env.VITE_API_URL;
 
   const [formTitle, setFormTitle] = useState("");
+  const [status, setStatus] = useState("draft");
 
   const [questions, setQuestions] = useState([
     {
@@ -132,6 +133,7 @@ function CreatePage(props: { id?: string }) {
       return;
     }
 
+    setStatus("published");
     alert("Опрос опубликован!");
   };
 
@@ -171,6 +173,7 @@ function CreatePage(props: { id?: string }) {
         const data = await response.json();
 
         setFormTitle(data.title);
+        setStatus(data.status);
         setQuestions(data.questions);
       } catch (error) {
         console.error(error);
@@ -229,6 +232,10 @@ function CreatePage(props: { id?: string }) {
             value={formTitle}
             onChange={(event) => setFormTitle(event.target.value)}
           />
+
+          <span className={`recent-form-status ${status}`}>
+            {status === "draft" ? "Черновик" : "Опубликован"}
+          </span>
 
           <button onClick={saveForm}>Сохранить</button>
           <button onClick={publishForm}>Опубликовать</button>

@@ -14,6 +14,13 @@ const RecentForm = ({
   questionCount,
   status
 }: RecentFormProps) => {
+  const statusText =
+    status === "draft"
+      ? "Черновик"
+      : status === "published"
+        ? "Опубликован"
+        : status;
+
   return (
     <RouterLink to={`/form/${id}`}>
       <article className="recent-form">
@@ -22,12 +29,16 @@ const RecentForm = ({
         </div>
 
         <div className="recent-form-info">
-          <h3>{title}</h3>
+          <h3>{title || "Без названия"}</h3>
           <p>{questionCount} вопросов</p>
         </div>
 
-        <div className="recent-form-status">
-          {status === "draft" ? "Черновик" : status}
+        <div className={`recent-form-status ${status}`}>
+          {statusText}
+        </div>
+
+        <div className="recent-form-action">
+          Редактировать →
         </div>
       </article>
     </RouterLink>
@@ -35,4 +46,3 @@ const RecentForm = ({
 };
 
 export default RecentForm;
-
