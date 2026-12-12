@@ -1,23 +1,57 @@
-import type { ReactNode } from "react";
+import { useEffect, useState } from "react";
 
-const RouterLink = (props: {to: string; children: ReactNode}) => {
-    const {
-        to,
-        children,
-        ...rest
-    } = props
+export const useRoute = () => {
+  const [path, setPath] = useState(window.location.pathname);
 
-    const handleClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
-        event.preventDefault()
-        window.history.pushState({}, '', to)
-        window.dispatchEvent(new PopStateEvent('popstate'))
+  useEffect(() => {
+    const onLocationChange = () => {
+      setPath(window.location.pathname);
+    };
+
+    window.addEventListener("popstate", onLocationChange);
+
+    return () => {
+      window.removeEventListener("popstate", onLocationChange);
+    };
+  }, []);
+
+  return path;
+};
+
+const Router = (props: {
+  routes: Record<string, React.ComponentType<any>>;
+}) => {
+  const { routes } = props;
+  const path = useRoute();
+
+  useEffect(() => {
+    if (path === "/") {
+      window.history.replaceState({}, "", "/login");
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    }
+  }, [path]);
+
+  let Page = routes[path];
+  let routeParams: Record<string, string> = {};
+
+  if (!Page) {
+    const formMatch = path.match(/^\/form\/([^/]+)$/);
+    const answerMatch = path.match(/^\/answer\/([^/]+)$/);
+
+    if (formMatch) {
+      Page = routes["/form/:id"];
+      routeParams.id = formMatch[1];
     }
 
-    return(
-        <a href={to} onClick={handleClick} {...rest}>
-            {children}
-        </a>
-    )
-}
+    if (!Page && answerMatch) {
+      Page = routes["/answer/:id"];
+      routeParams.id = answerMatch[1];
+    }
+  }
 
-export default RouterLink;
+  Page = Page ?? routes["*"];
+
+  return <Page {...routeParams} />;
+};
+
+export default Router;
